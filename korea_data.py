@@ -33,11 +33,6 @@ RESIDUAL = {
 SEVEN_SEAT_NAMES = ("카니발", "스타리아", "팰리세이드", "투리스모")
 
 
-def name_key(name):
-    """'팰리세이드(PALISADE)' -> '팰리세이드' (괄호 속 영문·공백 제거, 대문자)"""
-    return re.sub(r"\s+", "", re.sub(r"\(.*?\)", "", str(name))).upper()
-
-
 def load_specs(path=SPECS_PATH):
     """차명별 제원 목록 (등록대수가 많은 순)"""
     rows = read_csv_rows(path, ["차명", "등록대수", "대표배기량", "대표연료", "차종종별", "차종분류", "대표등록현황", "시가표준액키"])

@@ -20,14 +20,15 @@ python -m streamlit run app.py
 ```bash
 python -m unittest test_carcheck -v          # 단위 테스트 18개
 python test_week12.py . fake_streamlit        # Test & Debug 74건 (E8b 1건은 미해결로 FAIL)
-python test_week13.py . fake_streamlit        # 체크리스트 48건
+python test_week13.py . fake_streamlit <12주차 코드 폴더>   # 체크리스트 48건 (폴더를 안 주면 비교 Case 1건이 빠져 47건)
+python test_week14.py . fake_streamlit <12주차 코드 폴더>   # 최종 점검 27건: 보안·배포·유지보수·통합·성능·회귀
 python validate_market.py                     # 시세 추정 정확도(leave-one-out)
 ```
 
 ## 내가 한 일 / AI(Claude)가 한 일
 이 프로젝트는 AI와 함께 만들었고, 역할을 아래처럼 나눠 기록합니다.
 
-**내가 한 일**
+**내가 한 일** (※ 올리기 전에 실제와 맞는지 직접 확인하세요)
 - 프로젝트 주제 선정과 매주 기능 방향 결정(예: 13주차 최종 기능으로 「구매 전 체크리스트」 선택)
 - 자동차365 API에 직접 활용신청 → '보완필요' 결과를 확인하고 차량번호 조회 기능 제외 결정
 - 보험다모아에서 보험사별 가격을 직접 조회해 AI가 가정한 보험료 구간(±10%)이 실제보다 좁다는 것을 확인
@@ -43,7 +44,8 @@ python validate_market.py                     # 시세 추정 정확도(leave-on
 
 ## 검증 결과
 - 시세 추정 오차 중앙값 **14.4%** (8주차 15.6%, 9주차 16.7%에서 개선)
-- 단위 테스트 18개 통과, 13주차 체크리스트 테스트 48건 통과, 코드를 일부러 망가뜨리는 변형 점검 10/10 검출
+- 단위 테스트 18개 통과, 13주차 체크리스트 테스트 48건 통과, 14주차 최종 점검 27건 통과, 코드를 일부러 망가뜨리는 변형 점검(13주차 10/10, 14주차 7/7) 검출
+- 최종 점검에서 보안 키 형태 0건, 쓰지 않는 코드 0건(3건 삭제), 데이터 읽기 약 6~16ms·계산 1회 0.01ms(개발 환경 측정, 배포 서버 성능은 미확인)
 - 12주차 Test Case 74건: 수정 전 PASS 56 / FAIL 18 → 수정 후 PASS 73 / FAIL 1
 
 ## 알려진 한계 (미해결·미확인)
@@ -53,7 +55,7 @@ python validate_market.py                     # 시세 추정 정확도(leave-on
 - 개인 직거래의 총 필요자금은 매매업체 기준(안내 문구만 있음)
 - 체크리스트 중 6개 항목은 공식 자료로 확인하지 못한 2차 자료 기반이며, 법률 전문가 검토를 받지 않았음
 - 2026.8.6 국토교통부 중고차 소비자 보호대책이 시행되면 일부 항목이 달라질 수 있음
-- 다른 PC·휴대폰 화면은 확인하지 못했음
+- 다른 사람이 써 보는 사용성 테스트, 다른 PC·휴대폰 화면, 배포 서버 성능은 확인하지 못했음
 
 ## 데이터 출처와 이용 조건
 - `used_cars.csv`: Kaggle 중고차 데이터(미국 시장, 달러). **이용 조건(라이선스)을 공개 전에 확인하세요.**
@@ -62,4 +64,4 @@ python validate_market.py                     # 시세 추정 정확도(leave-on
 - 코드에 API 키·비밀번호는 포함되어 있지 않습니다.
 
 ## 파일 구성
-`app.py`(화면) · `chagap_calculator.py`(세금·보험료 계산) · `price_compare.py`(시세 추정·판정) · `checklist.py`(체크리스트) · `korea_data.py`(국내 데이터) · `data_files.py`(CSV 읽기) · `console_app.py`(콘솔 버전) · `test_*.py`, `fake_streamlit/`(테스트) · `validate_market.py`(정확도 검증) · `build_korea_data.py`(전처리 기록)
+`app.py`(화면) · `chagap_calculator.py`(세금·보험료 계산) · `price_compare.py`(시세 추정·판정) · `checklist.py`(체크리스트) · `korea_data.py`(국내 데이터) · `data_files.py`(CSV 읽기) · `console_app.py`(콘솔 버전) · `test_*.py`(단위·주차별 점검·최종 점검), `fake_streamlit/`(테스트용 가짜 모듈) · `validate_market.py`(정확도 검증) · `build_korea_data.py`(전처리 기록)

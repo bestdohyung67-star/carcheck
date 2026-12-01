@@ -1,5 +1,7 @@
 # 파일명: app.py
-# 프로젝트: 카체크(CarCheck) - 13주차 (최종 기능: 구매 전 체크리스트)
+# 프로젝트: 카체크(CarCheck) - 14주차 Final Program v1.0 (13주차 최종 기능: 구매 전 체크리스트)
+#
+# [14주차 Final v1.0] 새 기능 없이 통합·정리: 쓰지 않는 코드 삭제(korea_data.name_key, build_korea_data의 미사용 import), 최종 점검(test_week14.py)
 #
 # [13주차 변경]
 #  - 계산 결과 아래에 '✅ 구매 전 체크리스트' 추가 (checklist.py): 판매자 유형(매매업체/개인)과 광고가 판정,

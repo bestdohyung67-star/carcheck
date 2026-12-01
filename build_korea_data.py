@@ -4,7 +4,7 @@
 #   입력 2: _2026_차량_시가표준액표1_합본_서울_.pdf (서울시, 1,125쪽)
 #   출력  : kr_car_specs.csv (차명별 제원 2,573개), kr_standard_price.csv (차명별 기준가격 4,444개)
 # 필요: pandas, poppler의 pdftotext 명령 (PDF 표를 글자로 뽑기 위해 사용)
-import csv, re, statistics, subprocess, sys
+import re, statistics, subprocess
 import pandas as pd
 
 JEJU = "제주특별자치도_차량별자동차등록대수정보_20240531.csv"
